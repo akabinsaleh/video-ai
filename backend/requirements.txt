@@ -1,0 +1,16 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+yt-dlp[default]
+faster-whisper>=1.1
+# OpenCV 5 removed CascadeClassifier, which is the offline fallback face detector here.
+opencv-python-headless>=4.10,<5
+numpy<3
+# Native desktop window (Edge WebView2 on Windows).
+pywebview>=6
+# CUDA runtime DLLs for faster-whisper (ctranslate2) on Windows. Without them it falls back to CPU.
+nvidia-cublas-cu12; sys_platform == "win32"
+nvidia-cudnn-cu12>=9,<10; sys_platform == "win32"
+# YouTube upload (OAuth + resumable upload).
+google-api-python-client>=2.150
+google-auth-oauthlib>=1.2
